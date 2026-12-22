@@ -460,6 +460,10 @@ Questions and framework discussion: [open an issue](https://github.com/AlastairZ
 
 [MIT](LICENSE) © AlastairZeved
 
+### Privacy
+
+The plugin collects no data. See the [Privacy Policy](PRIVACY.md).
+
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/divider.svg">
     <img src=".github/assets/divider-light.svg" alt="" width="700">

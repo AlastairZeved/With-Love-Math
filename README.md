@@ -73,7 +73,7 @@ hermes plugins enable with-love-math
 hermes gateway restart
 ```
 
-An Agent Plugins package arrives switched off — enable it explicitly, then restart the gateway (the background service that runs your agent) so the skills are picked up. The four portable skills are discovered from the root manifest; `hermes plugins validate <repo-dir>` and `hermes plugins show with-love-math` check the install, and `hermes plugins remove with-love-math` takes it out again.
+An Agent Plugins package arrives switched off — enable it explicitly, then restart the gateway (the background service that runs your agent) so the skills are picked up. The portable skills are discovered from the root manifest; `hermes plugins validate <repo-dir>` and `hermes plugins show with-love-math` check the install, and `hermes plugins remove with-love-math` takes it out again.
 
 </details>
 
@@ -125,7 +125,7 @@ Support for agent plugins can be toggled with the `chat.plugins.enabled` VS Code
 <details>
 <summary><strong>Pi Agent</strong> · <code>mkdir -p ~/.pi/agent/skills &amp;&amp; git clone https://github.com/AlastairZeved/With-Love-Math.git ~/.pi/agent/skills/with-love-math</code></summary>
 
-Pi finds skills by scanning its config directory for any folder that holds a `SKILL.md` — the single markdown file, sitting at the top of a folder, that makes that folder a skill. Clone the repository into Pi's global skills directory and the four portable skills are found automatically; no manifest needed.
+Pi finds skills by scanning its config directory for any folder that holds a `SKILL.md` — the single markdown file, sitting at the top of a folder, that makes that folder a skill. Clone the repository into Pi's global skills directory and the portable skills are found automatically; no manifest needed.
 
 ```bash
 git clone https://github.com/AlastairZeved/With-Love-Math.git ~/.pi/agent/skills/with-love-math

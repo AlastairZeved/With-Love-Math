@@ -18,7 +18,6 @@ The two hooks run only in agents that load the plugin's Claude Code components. 
 
 - **Your agent and its model provider.** Your agent (Claude Code, Codex, Cursor, Copilot, or another) handles your prompts, files, and the plugin's instructions, and usually sends them to a model provider. It may also keep transcripts or use other tools you have given it. Its provider's privacy policy and your settings apply, because the plugin cannot see or change that handling.
 - **GitHub.** Visiting, cloning, or installing from the repository is covered by [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). GitHub shows the maintainer aggregate traffic figures, such as view and clone counts. Issues and pull requests are public, along with the username you post them under.
-- **README badges.** The badge images come from [shields.io](https://shields.io). Opening the README in a viewer that loads remote images may send that service, or a proxy such as GitHub's, an ordinary image request. Running the plugin does not load them.
 
 ## Access and deletion
 

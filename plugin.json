@@ -7,13 +7,5 @@
   "homepage": "https://github.com/AlastairZeved/With-Love-Math",
   "repository": "https://github.com/AlastairZeved/With-Love-Math",
   "license": "MIT",
-  "keywords": ["decision-making", "design-philosophy", "framework", "creativity"],
-  "extensions": {
-    "com.openai": {
-      "interface": {
-        "displayName": "With Love, Math",
-        "category": "decision-making"
-      }
-    }
-  }
+  "keywords": ["decision-making", "design-philosophy", "framework", "creativity"]
 }

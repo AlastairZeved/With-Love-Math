@@ -1,7 +1,8 @@
 # The Icon Family
 
-One family carries every visual cue on this page. No emoji appears anywhere in
-the README or these docs; every mark is a hand-set SVG from the set below.
+One family carries every visual cue in the repository's SVG asset library. No
+emoji appears anywhere in the README or these docs; every mark is a hand-set SVG
+from the set below.
 
 ## Design rules
 
@@ -64,19 +65,10 @@ anchor.
 |---|---|---|
 | `wonder` | **WONDER** — the single test the whole framework resolves to | Eight-point star, outlined — the brightest layer of the always-on film |
 
-## Family usage in the README
-
-- Every chapter plate closes with its section icon in ribbon form at the right
-  edge (`.github/assets/*-ribbon.svg`).
-- The loop phases appear in the cycle diagram (`.github/assets/art-loop.svg`),
-  each phase node carrying its phase mark.
-- The four principles appear in the parallel callout cards
-  (`.github/assets/art-pillars.svg`), each card headed by its principle mark.
-- The verdicts appear in the verdict table and the install matrix as the
-  supported/needs-revision marks (`.github/assets/icons/verdict-aligned.svg`,
-  `verdict-revision.svg`).
-- The WONDER anchor recurs at the framework's inner chamber
-  (`.github/assets/art-wonder.svg`) and at the colophon plate.
+## Availability
 
 All marks exist in plain form (transparent ground) and ribbon form (dark
-plate); the gold stays constant between the two.
+plate); the gold stays constant between the two. Generated SVGs live under
+[`.github/assets/`](../.github/assets/) and
+[`.github/assets/icons/`](../.github/assets/icons/). The current
+[README](../README.md) is plain Markdown and does not embed them.

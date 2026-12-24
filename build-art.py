@@ -414,7 +414,7 @@ def architecture():
     b.append(card(804, 690, "CLIENT-NAMESPACED — ignored if unimplemented", [
         ("com.anthropic.claude/", "commands · agents · hooks"),
         ("com.github.copilot/", "the same, in Copilot's formats"),
-        (".codex-plugin · .cursor-plugin", "per-agent adapters"),
+        (".cursor-plugin", "Cursor adapter"),
     ]))
     b.append(f'<line x1="772" y1="120" x2="788" y2="120" stroke="{P["gold"]}" stroke-width="1.4"/>')
     b.append(f'<line x1="780" y1="120" x2="780" y2="330" stroke="{P["gold"]}" stroke-width="1.4" stroke-dasharray="3 5"/>')
@@ -441,7 +441,7 @@ for name, title, num, icon, keyline in plates:
 
 arts = [
     ("art-drift", drift, 380, "A decision drifts from its origin; R1 traces it back and R2 holds the feeling constant."),
-    ("art-doors", doors, 470, "Seven install routes, one repository: Claude Code, Hermes Agent, Codex, Cursor, GitHub Copilot, Pi Agent, and any SKILL.md agent."),
+    ("art-doors", doors, 470, "Six install routes, one repository: Claude Code, Hermes Agent, Cursor, GitHub Copilot, Pi Agent, and any SKILL.md agent."),
     ("art-commands", commands, 440, "Five commands: /decide, /diagnose, /map, /teach, /lexicon."),
     ("art-pillars", pillars, 440, "The four principles: R1 Recursive Grounding, R2 Emotion as Invariant, R3 Distinction Within Unity, R4 Scale the Invariance."),
     ("art-loop", loop, 470, "The decisioning loop: WHY, WHO, FEEL, EVOKE, returning forever."),

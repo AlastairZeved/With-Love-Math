@@ -15,10 +15,10 @@ GitHub Copilot's client-extension namespace under the [Agent Plugins 1.0.0](http
 | Teach procedure | [`commands/teach.command.md`](commands/teach.command.md) | Thin wrapper: loads and follows the `tutor` skill |
 | Lexicon procedure | [`commands/lexicon.command.md`](commands/lexicon.command.md) | Thin wrapper: loads and follows the `lexicon` skill |
 
-The four portable skills need nothing here — they are discovered from `skills/` by every Agent Plugins client, Copilot included. The eight files above exist so Copilot users get the full plugin (the three specialist agents and the five command doors) rather than the skills alone.
+The portable skills need nothing here — they are discovered from `skills/` by every Agent Plugins client, Copilot included. The eight files above exist so Copilot users get the full plugin (the three specialist agents and the five command doors) rather than the skills alone.
 
 ## Porting note
 
-All eight files port the components under [`com.anthropic.claude/`](../com.anthropic.claude/) (the Claude Code namespace, issue #1's packaging split) into Copilot's documented formats: each subagent becomes an `.agent.md` custom agent and each slash command keeps its Claude-style frontmatter as a `.command.md` wrapper. Discovery of the command files follows the namespace layout the VS Code agent-plugins documentation shows; if a given Copilot surface does not surface them, the portable path still works — ask for the procedure in words ("Run the decision engine on `<decision>`"), which is the documented universal door in the root [README](../README.md#usage).
+All eight files port the components under [`com.anthropic.claude/`](../com.anthropic.claude/) (the Claude Code namespace, issue #1's packaging split) into Copilot's documented formats: each subagent becomes an `.agent.md` custom agent and each slash command keeps its Claude-style frontmatter as a `.command.md` wrapper. Discovery of the command files follows the namespace layout the VS Code agent-plugins documentation shows; if a given Copilot surface does not surface them, the portable path still works — ask for the procedure in words ("Run the decision engine on `<decision>`"), which corresponds to `/decide` in the root [README](../README.md#commands).
 
 The three agents keep their guardrail (`they evaluate, they do not modify`) in the prompt body — `.agent.md` frontmatter carries `description`, and the `disallowedTools` restriction stays enforced by the instruction rather than the manifest.

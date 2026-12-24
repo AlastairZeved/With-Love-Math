@@ -44,10 +44,10 @@ LOOP
   EVOKE — <...>
 
 PRINCIPLES
-  R1 Recursive Grounding  [Pass/Weak/Fail] — <evidence>
-  R2 Emotion as Invariant [Pass/Weak/Fail] — <evidence>
-  R3 Distinction in Unity [Pass/Weak/Fail] — <evidence>
-  R4 Scale the Invariance [Pass/Weak/Fail] — <evidence>
+  R1 Recursive Grounding     [Pass/Weak/Fail] — <evidence>
+  R2 Emotion as Invariant    [Pass/Weak/Fail] — <evidence>
+  R3 Distinction Within Unity [Pass/Weak/Fail] — <evidence>
+  R4 Scale the Invariance    [Pass/Weak/Fail] — <evidence>
 
 MATH: <the pattern found>
 

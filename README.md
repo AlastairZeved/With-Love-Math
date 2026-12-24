@@ -27,21 +27,20 @@ It's a discipline, and it's packaged so any agent can run it without tooling. Th
 
 Per-agent instructions
 
-Seven install routes, one repository: Claude Code, Hermes Agent, Codex, Cursor, GitHub Copilot, Pi Agent, and any SKILL.md agent.
+Six install routes, one repository: Claude Code, Hermes Agent, Cursor, GitHub Copilot, Pi Agent, and any SKILL.md agent.
 
 | Agent | Route |
 | --- | --- |
-| Claude Code | `claude --plugin-dir ./With-Love-Math` |
-| Hermes Agent | `hermes plugins install … --no-enable` |
-| Codex | CLI plugin browser or ChatGPT desktop app |
-| Cursor | Customize page or `~/.cursor/plugins/local` |
-| GitHub Copilot | `copilot plugin install` or VS Code "Install Plugin From Source" |
-| Pi Agent | clone into `~/.pi/agent/skills/` |
-| Any other SKILL.md-compatible agent | copy a skill folder |
+| [Claude Code](#claude-code) | `git clone https://github.com/AlastairZeved/With-Love-Math.git && claude --plugin-dir ./With-Love-Math` |
+| [Hermes Agent](#hermes-agent) | `hermes plugins install AlastairZeved/With-Love-Math --no-enable && hermes plugins enable with-love-math && hermes gateway restart` |
+| [Cursor](#cursor) | `git clone https://github.com/AlastairZeved/With-Love-Math.git ~/With-Love-Math && mkdir -p ~/.cursor/plugins/local && ln -s ~/With-Love-Math ~/.cursor/plugins/local/With-Love-Math` |
+| [GitHub Copilot](#github-copilot) | `copilot plugin install AlastairZeved/With-Love-Math` |
+| [Pi Agent](#pi-agent) | `mkdir -p ~/.pi/agent/skills && git clone https://github.com/AlastairZeved/With-Love-Math.git ~/.pi/agent/skills/with-love-math` |
+| [Any other SKILL.md-compatible agent](#any-skillmd-agent) | `git clone https://github.com/AlastairZeved/With-Love-Math.git && mkdir -p ~/.codex/skills && cp -r With-Love-Math/skills/* ~/.codex/skills/` |
 
 <a name="claude-code" id="claude-code"></a>
 <details>
-<summary><strong>Claude Code</strong> · <code>claude --plugin-dir ./With-Love-Math</code></summary>
+<summary><strong>Claude Code</strong> · <code>git clone https://github.com/AlastairZeved/With-Love-Math.git &amp;&amp; claude --plugin-dir ./With-Love-Math</code></summary>
 
 Requires [Claude Code](https://code.claude.com/docs).
 
@@ -66,7 +65,7 @@ Claude Code auto-discovers plugins in `~/.claude/skills/` that carry a `.claude-
 
 <a name="hermes-agent" id="hermes-agent"></a>
 <details>
-<summary><strong>Hermes Agent</strong> · <code>hermes plugins install … --no-enable</code></summary>
+<summary><strong>Hermes Agent</strong> · <code>hermes plugins install AlastairZeved/With-Love-Math --no-enable &amp;&amp; hermes plugins enable with-love-math &amp;&amp; hermes gateway restart</code></summary>
 
 ```bash
 hermes plugins install AlastairZeved/With-Love-Math --no-enable
@@ -78,48 +77,20 @@ An Agent Plugins package arrives switched off — enable it explicitly, then res
 
 </details>
 
-<a name="codex" id="codex"></a>
-<details>
-<summary><strong>Codex</strong> · CLI plugin browser or ChatGPT desktop app</summary>
-
-Requires [Codex](https://developers.openai.com/codex). Codex reads the portable root [`plugin.json`](plugin.json) — the file that both declares the standard it follows and carries a small block of OpenAI-specific extras under `extensions["com.openai"]` (display name "With Love, Math", category "decision-making").
-
-OpenAI documents the `.codex-plugin/plugin.json` manifest as a backwards-compatible alternative for packages already built on that older layout.
-
-In **Codex CLI**, open the plugin browser and install from a configured marketplace:
-
-```text
-/plugins
-```
-
-To make the plugin installable from this repository, add the repo as a marketplace source:
-
-```bash
-codex plugin marketplace add AlastairZeved/With-Love-Math
-```
-
-For **local testing**, OpenAI's packaging documentation routes local plugins through a marketplace file — a small catalog of what is on offer, the same idea as Claude Code's marketplace above — either a repo-scoped `.agents/plugins/marketplace.json` (with the plugin folder under `$REPO_ROOT/plugins/`) or a personal one at `~/.agents/plugins/marketplace.json`.
-
-Install from the marketplace in the CLI browser or the ChatGPT desktop app and start a new session. Bundled skills become available in the new session. The `.codex-plugin/plugin.json` fallback ships for environments still expecting the old layout.
-
-The three subagents stay in the Claude namespace — Codex describes its own subagents in TOML files, a different text format, and this repository ships none.
-
-</details>
-
 <a name="cursor" id="cursor"></a>
 <details>
-<summary><strong>Cursor</strong> · Customize page or <code>~/.cursor/plugins/local</code></summary>
+<summary><strong>Cursor</strong> · <code>git clone https://github.com/AlastairZeved/With-Love-Math.git ~/With-Love-Math &amp;&amp; mkdir -p ~/.cursor/plugins/local &amp;&amp; ln -s ~/With-Love-Math ~/.cursor/plugins/local/With-Love-Math</code></summary>
 
 Requires [Cursor](https://cursor.com/docs/plugins). Cursor supports the Agent Plugins open standard: a package with a root `plugin.json` loads in Cursor without changes.
 
 Cursor-specific components keep working through the [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) manifest, which points at the portable `skills/` directory and at the Claude-namespace `commands/` and `agents/`.
 
-Install from a marketplace: open **Customize** in the sidebar, find the plugin, and select **Install** — choosing whether it applies to this one project or to everything you open.
-
-Develop locally without a marketplace:
+Install locally from this repository:
 
 ```bash
-ln -s /path/to/With-Love-Math ~/.cursor/plugins/local/With-Love-Math
+git clone https://github.com/AlastairZeved/With-Love-Math.git ~/With-Love-Math
+mkdir -p ~/.cursor/plugins/local
+ln -s ~/With-Love-Math ~/.cursor/plugins/local/With-Love-Math
 ```
 
 then restart Cursor (or run **Developer: Reload Window**) and confirm the skills and components under **Customize**. Cursor discovers plugins in that folder when local plugin imports are allowed (on Teams and Enterprise, an admin setting controls this).
@@ -128,7 +99,7 @@ then restart Cursor (or run **Developer: Reload Window**) and confirm the skills
 
 <a name="github-copilot" id="github-copilot"></a>
 <details>
-<summary><strong>GitHub Copilot</strong> · <code>copilot plugin install</code> or VS Code "Install Plugin From Source"</summary>
+<summary><strong>GitHub Copilot</strong> · <code>copilot plugin install AlastairZeved/With-Love-Math</code></summary>
 
 Requires Copilot in VS Code, the Copilot CLI, or the app. Copilot supports Agent Plugins 1.0.0: it reads the portable `skills/` directory and the root `plugin.json`.
 
@@ -152,7 +123,7 @@ Support for agent plugins can be toggled with the `chat.plugins.enabled` VS Code
 
 <a name="pi-agent" id="pi-agent"></a>
 <details>
-<summary><strong>Pi Agent</strong> · clone into <code>~/.pi/agent/skills/</code></summary>
+<summary><strong>Pi Agent</strong> · <code>mkdir -p ~/.pi/agent/skills &amp;&amp; git clone https://github.com/AlastairZeved/With-Love-Math.git ~/.pi/agent/skills/with-love-math</code></summary>
 
 Pi finds skills by scanning its config directory for any folder that holds a `SKILL.md` — the single markdown file, sitting at the top of a folder, that makes that folder a skill. Clone the repository into Pi's global skills directory and the four portable skills are found automatically; no manifest needed.
 
@@ -166,15 +137,17 @@ git clone https://github.com/AlastairZeved/With-Love-Math.git ~/.pi/agent/skills
 
 <a name="any-skillmd-agent" id="any-skillmd-agent"></a>
 <details>
-<summary><strong>Any other SKILL.md-compatible agent</strong> · copy a skill folder</summary>
+<summary><strong>Any other SKILL.md-compatible agent</strong> · <code>git clone https://github.com/AlastairZeved/With-Love-Math.git &amp;&amp; mkdir -p ~/.codex/skills &amp;&amp; cp -r With-Love-Math/skills/* ~/.codex/skills/</code></summary>
 
 Copy any folder under `skills/` into the agent's skills directory. Each skill is a self-contained `SKILL.md` with a small header at the top — a name and a description, between two `---` lines — and nothing else is required.
 
 ```bash
 git clone https://github.com/AlastairZeved/With-Love-Math.git
-mkdir -p ~/.your-agent/skills
-cp -r With-Love-Math/skills/* ~/.your-agent/skills/
+mkdir -p ~/.codex/skills
+cp -r With-Love-Math/skills/* ~/.codex/skills/
 ```
+
+`~/.codex/skills` is a concrete default skills directory; substitute your agent's own skills directory if it differs.
 
 </details>
 
